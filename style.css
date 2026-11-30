@@ -1,0 +1,62 @@
+/* ===== Base styles (already done) ===== */
+body {
+  font-family: sans-serif;
+  padding: 40px;
+  background: #f4f4f4;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.box {
+  width: 100px;
+  height: 100px;
+  background-color: steelblue;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ================================================
+   PART 1: TRANSITIONS
+   A transition needs a trigger: state A -> state B
+   ================================================ */
+
+/* Step 1: Change color on hover, then make it smooth */
+
+
+/* Step 2: Animate more than one property */
+
+
+/* Step 3: Timing functions + delay */
+
+
+/* ================================================
+   PART 2: TRANSFORMS
+   Animate transform + opacity: they stay smooth
+   ================================================ */
+
+/* Step 4: translate, rotate, scale, then combine them (lift) */
+
+
+/* ================================================
+   PART 3: KEYFRAMES
+   Keyframes run on their own, no trigger needed
+   ================================================ */
+
+/* Step 5: First @keyframes: fade in (from / to) */
+
+
+/* Step 6: Percent steps: bounce (0%, 50%, 100%) */
+
+
+/* Step 7: The shorthand + alternate: pulse */
+

@@ -1,0 +1,125 @@
+/* ===== Base styles (already done) ===== */
+body {
+  font-family: sans-serif;
+  padding: 40px;
+  background: #f4f4f4;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.box {
+  width: 100px;
+  height: 100px;
+  background-color: steelblue;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+
+/* ================================================
+   PART 1: TRANSITIONS
+   A transition needs a trigger: state A -> state B
+   ================================================ */
+
+/* Step 1: Change color on hover, then make it smooth */
+.step1 {
+  transition: background-color 0.3s;
+}
+
+.step1:hover {
+  background-color: tomato;
+}
+
+/* Step 2: Animate more than one property */
+.step2 {
+  transition: all 0.3s;
+}
+
+.step2:hover {
+  transform: scale(1.2);
+  border-radius: 50%;
+}
+
+/* Step 3: Timing functions + delay */
+.step3a { transition: transform 1s ease; }
+.step3b { transition: transform 1s linear; }
+.step3c { transition: transform 1s ease-in-out 0.5s; }
+
+.step3a:hover,
+.step3b:hover,
+.step3c:hover {
+  transform: translateY(80px);
+}
+
+
+/* ================================================
+   PART 2: TRANSFORMS
+   Animate transform + opacity: they stay smooth
+   ================================================ */
+
+/* Step 4: translate, rotate, scale, then combine them (lift) */
+.step4a,
+.step4b,
+.step4c,
+.step4d {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.step4a:hover { transform: translateX(20px); }
+.step4b:hover { transform: rotate(45deg); }
+.step4c:hover { transform: scale(1.3); }
+
+.step4d:hover {
+  transform: translateY(-10px) rotate(5deg);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ================================================
+   PART 3: KEYFRAMES
+   Keyframes run on their own, no trigger needed
+   ================================================ */
+
+/* Step 5: First @keyframes: fade in (from / to) */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.step5 {
+  animation-name: fadeIn;
+  animation-duration: 2s;
+}
+
+/* Step 6: Percent steps: bounce (0%, 50%, 100%) */
+@keyframes bounce {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-40px); }
+  100% { transform: translateY(0); }
+}
+
+.step6 {
+  animation-name: bounce;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
+
+/* Step 7: The shorthand + alternate: pulse */
+@keyframes pulse {
+  from { transform: scale(1); }
+  to   { transform: scale(1.2); }
+}
+
+.step7 {
+  animation: pulse 0.8s ease-in-out infinite alternate;
+}
